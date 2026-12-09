@@ -82,7 +82,7 @@ const CpiPage = () => {
     const version = songInfo[song.id]?.version;
     const label = konamiInfInfo[song.id]?.label;
 
-    return isMatchSong(filters, lamp, song.difficulty, konami, chart, unlocked, version, label);
+    return isMatchSong(filters, lamp, mode, song.difficulty, konami, chart, unlocked, version, label);
   }), [songs, clearData, unlockedData, chartInfo, konamiInfInfo, filters, songInfo, activeTab]);
 
   const groupedSongs = useMemo(() => {

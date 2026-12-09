@@ -83,7 +83,7 @@ const DpTablePage = () => {
     const version = songInfo[song.id]?.version;
     const label = konamiInfInfo[song.id]?.label;
 
-    return isMatchSong(filters, lamp, song.difficulty, konami, chart, unlocked, version, label);
+    return isMatchSong(filters, lamp, mode, song.difficulty, konami, chart, unlocked, version, label);
   }), [songList, filters, activeRange, clearData, chartInfo, songInfo, konamiInfInfo]);
 
   const groupedByDecimal = useMemo(() => {

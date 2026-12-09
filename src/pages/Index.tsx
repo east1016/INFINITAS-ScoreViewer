@@ -56,7 +56,7 @@ const Index: React.FC = () => {
       const text = await readFileAsText(file);
       if (!text.includes('タイトル') || !text.includes('スコア')) throw new Error('公式CSVとして認識できません');
       const result = await parseOfficialCsv(text, mode);
-      const { data, diffs, timestamps, failedTitles: failed } = await mergeWithCSVEntries(result);
+      const { data, diffs, timestamps, failedTitles: failed } = await mergeWithCSVEntries(result, true);
       localStorage.setItem('data', JSON.stringify(data));
       localStorage.setItem('diff', JSON.stringify(diffs));
       localStorage.setItem('timestamps', JSON.stringify(timestamps));

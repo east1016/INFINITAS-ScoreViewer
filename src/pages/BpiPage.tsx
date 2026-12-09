@@ -144,22 +144,33 @@ const BpiPage = () => {
         const version = songInfo[song.id]?.version;
         const label = konamiInfInfo[song.id]?.label;
 
-        return isMatchSong(filters, lamp, song.difficulty, konami, chart, unlocked, version, label);
+        return isMatchSong(filters, lamp, mode, song.difficulty, konami, chart, unlocked, version, label);
       })
       .map((song) => {
         const key = `${song.id}_${song.difficulty}`;
         const score = scoreData[key] ?? 0;
 
         // textageのノーツ数を優先（bpim2データのノーツ数は誤りがある場合があるため）
+        // BPIM2はnotes依存の正規化式があるため定義データのノーツ数を使用
         const diffIndex = difficultyKey.indexOf(song.difficulty);
         const c = chartInfo[song.id];
         const chartNotes = c?.notes?.[mode.toLowerCase()]?.[diffIndex] ?? 0;
-        const notes = chartNotes > 0 ? chartNotes : (notesOverride[`${song.id}_${song.difficulty}`] ?? song.notes ?? 0);
+        const notes = isBpim2Mode
+          ? (song.notes ?? 0)
+          : (chartNotes > 0 ? chartNotes : (notesOverride[`${song.id}_${song.difficulty}`] ?? song.notes ?? 0));
 
         const gap = getGap(gradeType, notes, score);
         const bpi = isBpim2Mode
           ? (calculateBpim2(song, score) ?? 0)
           : calculateBpi(song.wr ?? 0, song.avg ?? 0, notes, score, song.coef ?? 1.175);
+        const aaaScore = Math.floor(notes * 2 * 8 / 9);
+        const maxMinusScore = Math.floor(notes * 2 * 17 / 18);
+        const aaa_bpi = isBpim2Mode
+          ? (calculateBpim2(song, aaaScore) ?? song.aaa_bpi)
+          : (calculateBpi(song.wr ?? 0, song.avg ?? 0, notes, aaaScore, song.coef ?? 1.175) ?? song.aaa_bpi);
+        const max_minus_bpi = isBpim2Mode
+          ? (calculateBpim2(song, maxMinusScore) ?? song.max_minus_bpi)
+          : (calculateBpi(song.wr ?? 0, song.avg ?? 0, notes, maxMinusScore, song.coef ?? 1.175) ?? song.max_minus_bpi);
         const percentage = getPercentage(score, notes);
         const bpm = song.bpm;
 
@@ -167,6 +178,8 @@ const BpiPage = () => {
           ...song,
           gap,
           bpi: bpi ?? 0,
+          aaa_bpi,
+          max_minus_bpi,
           percentage: percentage ?? 0,
           grade: getGrade(percentage),
           detailGrade: getDetailGrade(score, notes),

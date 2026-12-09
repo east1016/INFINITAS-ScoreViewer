@@ -14,13 +14,14 @@ export const getGradeIndex = (rate: number): number => {
   return 0;                        // F
 };
 
-export const isMatchSong = (filters: FilterState, lamp: number, difficulty: string, konamiInfInfo: any, chartInfo: any, unlocked: boolean, version: number, label: number, rate?: number) =>{
+export const isMatchSong = (filters: FilterState, lamp: number, mode: string, difficulty: string, konamiInfInfo: any, chartInfo: any, unlocked: boolean, version: number, label: number, rate?: number) =>{
 
     if (filters?.cleartype && filters?.cleartype.length > 0 && !filters?.cleartype.includes(lamp)) return false;
     if (filters?.difficultyPattern && !filters.difficultyPattern.includes(difficultyKey.indexOf(difficulty))) return false;
     if (filters?.unlocked !== undefined && filters?.unlocked !== unlocked) return false;
     if (filters?.releaseType) {
-      const notInInf = (!chartInfo?.in_inf || (difficulty === 'L' && !konamiInfInfo?.in_leggendaria));
+      const inLeggendaria = konamiInfInfo?.[mode === 'DP' ? 'in_leggendaria_dp' : 'in_leggendaria_sp'] ?? konamiInfInfo?.in_leggendaria;
+      const notInInf = (!chartInfo?.in_inf || (difficulty === 'L' && !inLeggendaria));
       if (filters?.releaseType === 'ac' && !chartInfo?.in_ac) return false;
       if (filters?.releaseType === 'inf' && notInInf) return false;
       if (filters?.releaseType === 'ac_only' && (!chartInfo?.in_ac || (chartInfo?.in_ac && !notInInf))) return false;

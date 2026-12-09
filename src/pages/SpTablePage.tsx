@@ -124,7 +124,7 @@ const SpTablePage = () => {
     const version = songInfo[song.id]?.version;
     const label = konamiInfInfo[song.id]?.label;
 
-    return isMatchSong(filters, lamp, song.difficulty, konami, chart, unlocked, version, label);
+    return isMatchSong(filters, lamp, mode, song.difficulty, konami, chart, unlocked, version, label);
   }), [songs, clearData, chartInfo, konamiInfInfo, filters, songInfo, unlockedData]);
 
   const totalCount = filteredSongs.length;

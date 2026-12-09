@@ -10,12 +10,6 @@ const difficultyColors: Record<string, string> = {
   L: '#a855f7',
 };
 
-/**
- * 曲名と難易度を色付きで表示するReactElement を返す
- * @param title 曲名
- * @param difficulty 難易度キー (A, L, H, N, B)
- * @param suffix オプションの接尾辞 (例: " (INFINITAS)")
- */
 export const renderTitleWithDifficulty = (
   title: string,
   difficulty: string,
@@ -48,10 +42,6 @@ export const renderTitleWithDifficulty = (
 
 async function fetchReplaceMap(): Promise<Record<string, string>> {
   return await fetchJsonWithFallback<Record<string, string>>('https://chinimuruhi.github.io/IIDX-Data-Table/manual/replace-characters.json');
-}
-
-export async function fetchNormalizedTitleMap(): Promise<Record<string, string>> {
-  return await fetchJsonWithFallback<Record<string, string>>('https://chinimuruhi.github.io/IIDX-Data-Table/textage/reverse-normalized-title.json');
 }
 
 const remoteReplaceMap = await fetchReplaceMap();

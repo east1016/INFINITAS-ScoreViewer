@@ -24,7 +24,7 @@ import { getPercentage, getDetailGrade, getGrade } from '../utils/gradeUtils';
 import { generateSearchText, renderTitleWithDifficulty } from '../utils/titleUtils';
 import { isMatchSong } from '../utils/filterUtils';
 import { convertDataToIdDiffKey } from '../utils/scoreDataUtils';
-import { acInfDiffMap } from '../constants/titleConstrains';
+import { useInfChartIds } from '../utils/titleMapUtils';
 import { calculateBpi } from '../utils/bpiUtils';
 import { calculateBpim2 } from '../utils/bpim2Utils';
 import LampAchieveProgress from '../components/LampAchieveProgress';
@@ -63,6 +63,7 @@ type SortDir = 'asc' | 'desc';
 
 const SongTablePage: React.FC = () => {
   const { mode, filters, setFilters } = useAppContext();
+  const infChartIds = useInfChartIds();
   const theme = useTheme();
   const isXs = useMediaQuery(theme.breakpoints.down('sm'));
 
@@ -331,7 +332,7 @@ const SongTablePage: React.FC = () => {
         const version = songInfo[s.id]?.version;
         const label = konamiInfInfo[s.id]?.label;
 
-        return isMatchSong(filters, lamp, s.difficulty, konami, chart, unlocked, version, label, s.rate);
+        return isMatchSong(filters, lamp, mode, s.difficulty, konami, chart, unlocked, version, label, s.rate);
       });
   }, [songs, selectedLevel, filters, clearData, chartInfo, konamiInfInfo, unlockedData, songInfo]);
 
@@ -606,7 +607,7 @@ const SongTablePage: React.FC = () => {
                     >
                       <TableCell sx={{ overflow: 'hidden', minWidth: 120 }}>
                         <Box sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                          {renderTitleWithDifficulty(s.title, s.difficulty, acInfDiffMap[Number(s.id)] ? ' (INFINITAS)' : undefined)}
+                          {renderTitleWithDifficulty(s.title, s.difficulty, infChartIds.has(Number(s.id)) ? ' (INFINITAS)' : undefined)}
                         </Box>
                       </TableCell>
                       <TableCell sx={{ whiteSpace: 'nowrap', textAlign: 'center' }}>
@@ -670,7 +671,7 @@ const SongTablePage: React.FC = () => {
                       <TableCell colSpan={6} sx={{ py: 1.25 }}>
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                           <Typography variant="body2" fontWeight={700} noWrap sx={{ flex: 1 }}>
-                            {renderTitleWithDifficulty(s.title, s.difficulty, acInfDiffMap[Number(s.id)] ? ' (INFINITAS)' : undefined)}
+                            {renderTitleWithDifficulty(s.title, s.difficulty, infChartIds.has(Number(s.id)) ? ' (INFINITAS)' : undefined)}
                           </Typography>
                           {isEditable && selectedLevel >= 11 && (
                             <IconButton
